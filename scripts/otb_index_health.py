@@ -253,7 +253,8 @@ ORDER BY 3, 4, 5""")
 
 def sql_dn_index_stats(schema_filter: str) -> str:
     return json_query(f"""
-SELECT s.indexrelid::bigint AS oid, s.idx_scan, s.idx_tup_read, s.idx_tup_fetch,
+SELECT s.indexrelid::bigint AS oid, s.schemaname::text AS schema, s.indexrelname::text AS name,
+       s.idx_scan, s.idx_tup_read, s.idx_tup_fetch,
        pg_relation_size(s.indexrelid) AS size_bytes,
        i.indisvalid AS is_valid, i.indisready AS is_ready
 FROM pg_stat_user_indexes s
@@ -266,7 +267,8 @@ def sql_dn_table_stats(schema_filter: str, raw_stats: bool = False) -> str:
     """raw_stats=True 时读 pg_statistic（仅超级用户可读，不受表权限过滤）；否则读 pg_stats。"""
     raw = ("(SELECT count(*) FROM pg_statistic st WHERE st.starelid = c.oid)" if raw_stats else "NULL::bigint")
     return json_query(f"""
-SELECT s.relid::bigint AS oid, s.n_live_tup, s.n_dead_tup, s.n_mod_since_analyze,
+SELECT s.relid::bigint AS oid, s.schemaname::text AS schema, s.relname::text AS name,
+       s.n_live_tup, s.n_dead_tup, s.n_mod_since_analyze,
        s.last_analyze, s.last_autoanalyze,
        c.reltuples::float8 AS reltuples, c.relpages,
        (pg_relation_size(c.oid) / current_setting('block_size')::int) AS cur_pages,
@@ -335,6 +337,16 @@ class Snapshot:
         )
 
 
+def remap_by_name(rows: Sequence[Dict[str, Any]], keys: Dict[Tuple[str, str], int]) -> Dict[int, Dict[str, Any]]:
+    """把 DN 上的统计行按 (schema, name) 对应到 CN 的 OID；CN 上没有的对象丢弃。"""
+    out: Dict[int, Dict[str, Any]] = {}
+    for r in rows:
+        cn_oid = keys.get((r.get("schema"), r.get("name")))
+        if cn_oid is not None:
+            out[cn_oid] = dict(r, oid=cn_oid, dn_oid=r.get("oid"))
+    return out
+
+
 def collect(runner: Runner, cn: Target, mode: str, schemas: Sequence[str],
             dn_host_override: Optional[Dict[str, str]] = None) -> Snapshot:
     cn_info_rows = runner(cn, SQL_CN_INFO)
@@ -351,6 +363,10 @@ def collect(runner: Runner, cn: Target, mode: str, schemas: Sequence[str],
     tables = runner(cn, sql_tables(filt))
     indexes = runner(cn, sql_indexes(filt))
 
+    # CN 与各 DN 上同一对象的 OID 不一定相同（各节点独立分配），所以按 schema + 名字关联，
+    # 再统一换成 CN 上的 OID 作为键
+    table_keys = {(t["schema"], t["name"]): int(t["oid"]) for t in tables}
+    index_keys = {(i["schema"], i["name"]): int(i["oid"]) for i in indexes}
     snap = Snapshot(cn=cn_info, nodes=nodes, tables=tables, indexes=indexes,
                     dn_index_stats={}, dn_table_stats={}, dn_info={}, mode=mode)
     for dn in dns:
@@ -365,8 +381,9 @@ def collect(runner: Runner, cn: Target, mode: str, schemas: Sequence[str],
                 q = lambda sql, t=via_cn, n=name: runner(t, wrap_execute_direct(n, sql))  # noqa: E731
             info = q(SQL_DN_INFO)
             snap.dn_info[name] = info[0] if info else {}
-            snap.dn_index_stats[name] = {int(r["oid"]): r for r in q(sql_dn_index_stats(filt))}
-            snap.dn_table_stats[name] = {int(r["oid"]): r for r in q(sql_dn_table_stats(filt, bool(cn_info.get("is_superuser"))))}
+            snap.dn_index_stats[name] = remap_by_name(q(sql_dn_index_stats(filt)), index_keys)
+            snap.dn_table_stats[name] = remap_by_name(
+                q(sql_dn_table_stats(filt, bool(cn_info.get("is_superuser")))), table_keys)
         except ToolError as exc:
             snap.errors.append({"node": name, "error": str(exc)})
     if len(snap.errors) == len(dns):

@@ -1,4 +1,4 @@
-otb-index-health 0.1.0  2026-11-25T23:15:09+08:00
+otb-index-health 0.1.0  2026-11-29T00:52:28+08:00
 数据库 otb_ih_demo  采集方式 direct  DN dn0001, dn0002
 
 table                        index                               scan      size  per_dn

@@ -75,7 +75,7 @@ python3 scripts/otb_index_health.py check \
 ## 测试
 
 ```bash
-# 离线单元测试（49 项，不需要数据库）
+# 离线单元测试（50 项，不需要数据库）
 python3 -m unittest discover -s tests -v
 # 突变自检：逐个破坏 8 条关键判断，确认测试能发现
 python3 tests/mutation_check.py

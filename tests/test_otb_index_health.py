@@ -353,7 +353,7 @@ class TestCollect(unittest.TestCase):
 
     def make_runner(self, superuser=True, fail_dn=None):
         calls = []
-        snap = base_snapshot()
+        snap = getattr(self, "snap", None) or base_snapshot()
 
         def runner(target, sql):
             calls.append((target.label, target.host, sql))
@@ -370,10 +370,15 @@ class TestCollect(unittest.TestCase):
             dn = target.label
             if "pg_stat_database" in sql:
                 return [snap.dn_info[dn]]
+            # 模拟真实集群：DN 上的 OID 与 CN 不同（各节点独立分配），只有 schema + 名字一致
             if "pg_stat_user_indexes" in sql:
-                return list(snap.dn_index_stats[dn].values())
+                names = {int(i["oid"]): (i["schema"], i["name"]) for i in snap.indexes}
+                return [dict(r, oid=int(r["oid"]) + 7000, schema=names[int(r["oid"])][0], name=names[int(r["oid"])][1])
+                        for r in snap.dn_index_stats[dn].values()]
             if "pg_stat_user_tables" in sql:
-                return list(snap.dn_table_stats[dn].values())
+                names = {int(t["oid"]): (t["schema"], t["name"]) for t in snap.tables}
+                return [dict(r, oid=int(r["oid"]) + 9000, schema=names[int(r["oid"])][0], name=names[int(r["oid"])][1])
+                        for r in snap.dn_table_stats[dn].values()]
             raise AssertionError(sql[:80])
         return runner, calls
 
@@ -396,6 +401,21 @@ class TestCollect(unittest.TestCase):
             return runner(target, sql)
         snap = ih.collect(unwrap, ih.Target("cnhost", 1, "u", "db"), "execute-direct", [])
         self.assertEqual(set(snap.dn_index_stats), {"dn1", "dn2"})
+
+    def test_dn_stats_mapped_by_name_when_oids_differ(self):
+        """回归：DN 上的 OID 与 CN 不同时，统计信息必须按 schema + 名字对应回 CN 的对象。"""
+        src = base_snapshot()
+        for dn in ("dn1", "dn2"):
+            src.dn_table_stats[dn][100] = tst(100, live=100000, mod=100000, analyzed=False, reltuples=-1,
+                                              stats_cols=0, cur_pages=500)
+        self.snap = src
+        runner, _ = self.make_runner()
+        snap = ih.collect(runner, ih.Target("cnhost", 1, "u", "db"), "direct", [])
+        self.assertEqual(set(snap.dn_table_stats["dn1"]), {100})
+        self.assertEqual(set(snap.dn_index_stats["dn1"]), {1000})
+        self.assertEqual(snap.dn_table_stats["dn1"][100]["dn_oid"], 9100)
+        rep = ih.analyze(snap, ih.Options())
+        self.assertIn(("missing-stats", "public.t"), {(f["check"], f["object"]) for f in rep["findings"]})
 
     def test_execute_direct_requires_superuser(self):
         runner, _ = self.make_runner(superuser=False)

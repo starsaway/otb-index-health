@@ -5,7 +5,7 @@
     "user_name": "opentenbase",
     "is_superuser": true,
     "started_at": "2026-11-25T21:41:01.68772+08:00",
-    "now": "2026-11-25T23:15:05.775619+08:00"
+    "now": "2026-11-29T00:52:25.089539+08:00"
   },
   "nodes": [
     {
@@ -29,7 +29,7 @@
   ],
   "tables": [
     {
-      "oid": 25036,
+      "oid": 26619,
       "schema": "public",
       "name": "ih_healthy",
       "relkind": "r",
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "oid": 25041,
+      "oid": 26624,
       "schema": "public",
       "name": "ih_invalid",
       "relkind": "r",
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "oid": 25060,
+      "oid": 26643,
       "schema": "public",
       "name": "ih_many",
       "relkind": "r",
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "oid": 25072,
+      "oid": 26655,
       "schema": "public",
       "name": "ih_nostats",
       "relkind": "r",
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "oid": 25047,
+      "oid": 26630,
       "schema": "public",
       "name": "ih_redundant",
       "relkind": "r",
@@ -84,7 +84,7 @@
       ]
     },
     {
-      "oid": 25086,
+      "oid": 26669,
       "schema": "public",
       "name": "ih_stale",
       "relkind": "r",
@@ -95,7 +95,7 @@
       ]
     },
     {
-      "oid": 25077,
+      "oid": 26660,
       "schema": "public",
       "name": "ih_truncated",
       "relkind": "r",
@@ -108,8 +108,8 @@
   ],
   "indexes": [
     {
-      "oid": 25039,
-      "table_oid": 25036,
+      "oid": 26622,
+      "table_oid": 26619,
       "schema": "public",
       "table_name": "ih_healthy",
       "name": "ih_healthy_pkey",
@@ -132,8 +132,8 @@
       "definition": "CREATE UNIQUE INDEX ih_healthy_pkey ON public.ih_healthy USING btree (buyer_id, id) WITH (checksum='on')"
     },
     {
-      "oid": 25046,
-      "table_oid": 25041,
+      "oid": 26629,
+      "table_oid": 26624,
       "schema": "public",
       "table_name": "ih_invalid",
       "name": "ih_invalid_k_v_uk",
@@ -156,8 +156,8 @@
       "definition": "CREATE UNIQUE INDEX ih_invalid_k_v_uk ON public.ih_invalid USING btree (k, v) WITH (checksum='on')"
     },
     {
-      "oid": 25044,
-      "table_oid": 25041,
+      "oid": 26627,
+      "table_oid": 26624,
       "schema": "public",
       "table_name": "ih_invalid",
       "name": "ih_invalid_pkey",
@@ -180,8 +180,8 @@
       "definition": "CREATE UNIQUE INDEX ih_invalid_pkey ON public.ih_invalid USING btree (k, id) WITH (checksum='on')"
     },
     {
-      "oid": 25065,
-      "table_oid": 25060,
+      "oid": 26648,
+      "table_oid": 26643,
       "schema": "public",
       "table_name": "ih_many",
       "name": "ih_many_a",
@@ -203,8 +203,8 @@
       "definition": "CREATE INDEX ih_many_a ON public.ih_many USING btree (a) WITH (checksum='on')"
     },
     {
-      "oid": 25066,
-      "table_oid": 25060,
+      "oid": 26649,
+      "table_oid": 26643,
       "schema": "public",
       "table_name": "ih_many",
       "name": "ih_many_b",
@@ -226,8 +226,8 @@
       "definition": "CREATE INDEX ih_many_b ON public.ih_many USING btree (b) WITH (checksum='on')"
     },
     {
-      "oid": 25067,
-      "table_oid": 25060,
+      "oid": 26650,
+      "table_oid": 26643,
       "schema": "public",
       "table_name": "ih_many",
       "name": "ih_many_c",
@@ -249,8 +249,8 @@
       "definition": "CREATE INDEX ih_many_c ON public.ih_many USING btree (c) WITH (checksum='on')"
     },
     {
-      "oid": 25068,
-      "table_oid": 25060,
+      "oid": 26651,
+      "table_oid": 26643,
       "schema": "public",
       "table_name": "ih_many",
       "name": "ih_many_d",
@@ -272,8 +272,8 @@
       "definition": "CREATE INDEX ih_many_d ON public.ih_many USING btree (d) WITH (checksum='on')"
     },
     {
-      "oid": 25069,
-      "table_oid": 25060,
+      "oid": 26652,
+      "table_oid": 26643,
       "schema": "public",
       "table_name": "ih_many",
       "name": "ih_many_e",
@@ -295,8 +295,8 @@
       "definition": "CREATE INDEX ih_many_e ON public.ih_many USING btree (e) WITH (checksum='on')"
     },
     {
-      "oid": 25070,
-      "table_oid": 25060,
+      "oid": 26653,
+      "table_oid": 26643,
       "schema": "public",
       "table_name": "ih_many",
       "name": "ih_many_f",
@@ -318,8 +318,8 @@
       "definition": "CREATE INDEX ih_many_f ON public.ih_many USING btree (f) WITH (checksum='on')"
     },
     {
-      "oid": 25071,
-      "table_oid": 25060,
+      "oid": 26654,
+      "table_oid": 26643,
       "schema": "public",
       "table_name": "ih_many",
       "name": "ih_many_g",
@@ -341,8 +341,8 @@
       "definition": "CREATE INDEX ih_many_g ON public.ih_many USING btree (g) WITH (checksum='on')"
     },
     {
-      "oid": 25063,
-      "table_oid": 25060,
+      "oid": 26646,
+      "table_oid": 26643,
       "schema": "public",
       "table_name": "ih_many",
       "name": "ih_many_pkey",
@@ -364,8 +364,8 @@
       "definition": "CREATE UNIQUE INDEX ih_many_pkey ON public.ih_many USING btree (id) WITH (checksum='on')"
     },
     {
-      "oid": 25075,
-      "table_oid": 25072,
+      "oid": 26658,
+      "table_oid": 26655,
       "schema": "public",
       "table_name": "ih_nostats",
       "name": "ih_nostats_pkey",
@@ -387,8 +387,8 @@
       "definition": "CREATE UNIQUE INDEX ih_nostats_pkey ON public.ih_nostats USING btree (id) WITH (checksum='on')"
     },
     {
-      "oid": 25053,
-      "table_oid": 25047,
+      "oid": 26636,
+      "table_oid": 26630,
       "schema": "public",
       "table_name": "ih_redundant",
       "name": "ih_redundant_buyer",
@@ -410,8 +410,8 @@
       "definition": "CREATE INDEX ih_redundant_buyer ON public.ih_redundant USING btree (buyer_id) WITH (checksum='on')"
     },
     {
-      "oid": 25051,
-      "table_oid": 25047,
+      "oid": 26634,
+      "table_oid": 26630,
       "schema": "public",
       "table_name": "ih_redundant",
       "name": "ih_redundant_pkey",
@@ -434,8 +434,8 @@
       "definition": "CREATE UNIQUE INDEX ih_redundant_pkey ON public.ih_redundant USING btree (buyer_id, order_id) WITH (checksum='on')"
     },
     {
-      "oid": 25057,
-      "table_oid": 25047,
+      "oid": 26640,
+      "table_oid": 26630,
       "schema": "public",
       "table_name": "ih_redundant",
       "name": "ih_redundant_remark",
@@ -457,8 +457,8 @@
       "definition": "CREATE INDEX ih_redundant_remark ON public.ih_redundant USING btree (remark) WITH (checksum='on')"
     },
     {
-      "oid": 25058,
-      "table_oid": 25047,
+      "oid": 26641,
+      "table_oid": 26630,
       "schema": "public",
       "table_name": "ih_redundant",
       "name": "ih_redundant_remark_c",
@@ -480,8 +480,8 @@
       "definition": "CREATE INDEX ih_redundant_remark_c ON public.ih_redundant USING btree (remark COLLATE \"C\") WITH (checksum='on')"
     },
     {
-      "oid": 25054,
-      "table_oid": 25047,
+      "oid": 26637,
+      "table_oid": 26630,
       "schema": "public",
       "table_name": "ih_redundant",
       "name": "ih_redundant_seller_a",
@@ -504,8 +504,8 @@
       "definition": "CREATE INDEX ih_redundant_seller_a ON public.ih_redundant USING btree (seller_id, ctime) WITH (checksum='on')"
     },
     {
-      "oid": 25055,
-      "table_oid": 25047,
+      "oid": 26638,
+      "table_oid": 26630,
       "schema": "public",
       "table_name": "ih_redundant",
       "name": "ih_redundant_seller_b",
@@ -528,8 +528,8 @@
       "definition": "CREATE INDEX ih_redundant_seller_b ON public.ih_redundant USING btree (seller_id, ctime) WITH (checksum='on')"
     },
     {
-      "oid": 25059,
-      "table_oid": 25047,
+      "oid": 26642,
+      "table_oid": 26630,
       "schema": "public",
       "table_name": "ih_redundant",
       "name": "ih_redundant_seller_part",
@@ -552,8 +552,8 @@
       "definition": "CREATE INDEX ih_redundant_seller_part ON public.ih_redundant USING btree (seller_id, ctime) WITH (checksum='on') WHERE (seller_id < 5)"
     },
     {
-      "oid": 25089,
-      "table_oid": 25086,
+      "oid": 26672,
+      "table_oid": 26669,
       "schema": "public",
       "table_name": "ih_stale",
       "name": "ih_stale_pkey",
@@ -575,8 +575,8 @@
       "definition": "CREATE UNIQUE INDEX ih_stale_pkey ON public.ih_stale USING btree (id) WITH (checksum='on')"
     },
     {
-      "oid": 25080,
-      "table_oid": 25077,
+      "oid": 26663,
+      "table_oid": 26660,
       "schema": "public",
       "table_name": "ih_truncated",
       "name": "ih_truncated_pkey",
@@ -598,8 +598,8 @@
       "definition": "CREATE UNIQUE INDEX ih_truncated_pkey ON public.ih_truncated USING btree (id) WITH (checksum='on')"
     },
     {
-      "oid": 25082,
-      "table_oid": 25077,
+      "oid": 26665,
+      "table_oid": 26660,
       "schema": "public",
       "table_name": "ih_truncated",
       "name": "ih_truncated_status",
@@ -624,413 +624,547 @@
   "dn_index_stats": {
     "dn0001": [
       {
-        "oid": 25039,
+        "oid": 26622,
+        "schema": "public",
+        "name": "ih_healthy_pkey",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 466944,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26626
       },
       {
-        "oid": 25044,
+        "oid": 26627,
+        "schema": "public",
+        "name": "ih_invalid_pkey",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 131072,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26631
       },
       {
-        "oid": 25046,
+        "oid": 26629,
+        "schema": "public",
+        "name": "ih_invalid_k_v_uk",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 0,
         "is_valid": false,
-        "is_ready": false
+        "is_ready": false,
+        "dn_oid": 26633
       },
       {
-        "oid": 25051,
+        "oid": 26634,
+        "schema": "public",
+        "name": "ih_redundant_pkey",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 1269760,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26638
       },
       {
-        "oid": 25053,
+        "oid": 26636,
+        "schema": "public",
+        "name": "ih_redundant_buyer",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 688128,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26640
       },
       {
-        "oid": 25054,
+        "oid": 26637,
+        "schema": "public",
+        "name": "ih_redundant_seller_a",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 950272,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26641
       },
       {
-        "oid": 25055,
+        "oid": 26638,
+        "schema": "public",
+        "name": "ih_redundant_seller_b",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 950272,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26642
       },
       {
-        "oid": 25057,
+        "oid": 26640,
+        "schema": "public",
+        "name": "ih_redundant_remark",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 688128,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26644
       },
       {
-        "oid": 25058,
+        "oid": 26641,
+        "schema": "public",
+        "name": "ih_redundant_remark_c",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 688128,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26645
       },
       {
-        "oid": 25059,
+        "oid": 26642,
+        "schema": "public",
+        "name": "ih_redundant_seller_part",
         "idx_scan": 1,
         "idx_tup_read": 527,
         "idx_tup_fetch": 0,
         "size_bytes": 114688,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26646
       },
       {
-        "oid": 25063,
+        "oid": 26646,
+        "schema": "public",
+        "name": "ih_many_pkey",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 73728,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26650
       },
       {
-        "oid": 25065,
+        "oid": 26648,
+        "schema": "public",
+        "name": "ih_many_a",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 81920,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26652
       },
       {
-        "oid": 25066,
+        "oid": 26649,
+        "schema": "public",
+        "name": "ih_many_b",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 81920,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26653
       },
       {
-        "oid": 25067,
+        "oid": 26650,
+        "schema": "public",
+        "name": "ih_many_c",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 81920,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26654
       },
       {
-        "oid": 25068,
+        "oid": 26651,
+        "schema": "public",
+        "name": "ih_many_d",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 81920,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26655
       },
       {
-        "oid": 25069,
+        "oid": 26652,
+        "schema": "public",
+        "name": "ih_many_e",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 81920,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26656
       },
       {
-        "oid": 25070,
+        "oid": 26653,
+        "schema": "public",
+        "name": "ih_many_f",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 81920,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26657
       },
       {
-        "oid": 25071,
+        "oid": 26654,
+        "schema": "public",
+        "name": "ih_many_g",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 81920,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26658
       },
       {
-        "oid": 25075,
+        "oid": 26658,
+        "schema": "public",
+        "name": "ih_nostats_pkey",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 2260992,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26662
       },
       {
-        "oid": 25080,
+        "oid": 26663,
+        "schema": "public",
+        "name": "ih_truncated_pkey",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 1138688,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26667
       },
       {
-        "oid": 25082,
+        "oid": 26665,
+        "schema": "public",
+        "name": "ih_truncated_status",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
-        "size_bytes": 1548288,
+        "size_bytes": 1540096,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26669
       },
       {
-        "oid": 25089,
+        "oid": 26672,
+        "schema": "public",
+        "name": "ih_stale_pkey",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 1138688,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26676
       }
     ],
     "dn0002": [
       {
-        "oid": 25039,
+        "oid": 26622,
+        "schema": "public",
+        "name": "ih_healthy_pkey",
         "idx_scan": 1,
         "idx_tup_read": 10,
         "idx_tup_fetch": 0,
         "size_bytes": 450560,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26626
       },
       {
-        "oid": 25044,
+        "oid": 26627,
+        "schema": "public",
+        "name": "ih_invalid_pkey",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 163840,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26631
       },
       {
-        "oid": 25046,
+        "oid": 26629,
+        "schema": "public",
+        "name": "ih_invalid_k_v_uk",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 0,
         "is_valid": false,
-        "is_ready": false
+        "is_ready": false,
+        "dn_oid": 26633
       },
       {
-        "oid": 25051,
+        "oid": 26634,
+        "schema": "public",
+        "name": "ih_redundant_pkey",
         "idx_scan": 1,
         "idx_tup_read": 1,
         "idx_tup_fetch": 1,
         "size_bytes": 1302528,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26638
       },
       {
-        "oid": 25053,
+        "oid": 26636,
+        "schema": "public",
+        "name": "ih_redundant_buyer",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 704512,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26640
       },
       {
-        "oid": 25054,
+        "oid": 26637,
+        "schema": "public",
+        "name": "ih_redundant_seller_a",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 974848,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26641
       },
       {
-        "oid": 25055,
+        "oid": 26638,
+        "schema": "public",
+        "name": "ih_redundant_seller_b",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 974848,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26642
       },
       {
-        "oid": 25057,
+        "oid": 26640,
+        "schema": "public",
+        "name": "ih_redundant_remark",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 704512,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26644
       },
       {
-        "oid": 25058,
+        "oid": 26641,
+        "schema": "public",
+        "name": "ih_redundant_remark_c",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 704512,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26645
       },
       {
-        "oid": 25059,
+        "oid": 26642,
+        "schema": "public",
+        "name": "ih_redundant_seller_part",
         "idx_scan": 1,
         "idx_tup_read": 644,
         "idx_tup_fetch": 0,
         "size_bytes": 114688,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26646
       },
       {
-        "oid": 25063,
+        "oid": 26646,
+        "schema": "public",
+        "name": "ih_many_pkey",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 73728,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26650
       },
       {
-        "oid": 25065,
+        "oid": 26648,
+        "schema": "public",
+        "name": "ih_many_a",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 73728,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26652
       },
       {
-        "oid": 25066,
+        "oid": 26649,
+        "schema": "public",
+        "name": "ih_many_b",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 73728,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26653
       },
       {
-        "oid": 25067,
+        "oid": 26650,
+        "schema": "public",
+        "name": "ih_many_c",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 73728,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26654
       },
       {
-        "oid": 25068,
+        "oid": 26651,
+        "schema": "public",
+        "name": "ih_many_d",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 73728,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26655
       },
       {
-        "oid": 25069,
+        "oid": 26652,
+        "schema": "public",
+        "name": "ih_many_e",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 73728,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26656
       },
       {
-        "oid": 25070,
+        "oid": 26653,
+        "schema": "public",
+        "name": "ih_many_f",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 73728,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26657
       },
       {
-        "oid": 25071,
+        "oid": 26654,
+        "schema": "public",
+        "name": "ih_many_g",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 73728,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26658
       },
       {
-        "oid": 25075,
+        "oid": 26658,
+        "schema": "public",
+        "name": "ih_nostats_pkey",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 2269184,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26662
       },
       {
-        "oid": 25080,
+        "oid": 26663,
+        "schema": "public",
+        "name": "ih_truncated_pkey",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 1138688,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26667
       },
       {
-        "oid": 25082,
+        "oid": 26665,
+        "schema": "public",
+        "name": "ih_truncated_status",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
-        "size_bytes": 1515520,
+        "size_bytes": 1499136,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26669
       },
       {
-        "oid": 25089,
+        "oid": 26672,
+        "schema": "public",
+        "name": "ih_stale_pkey",
         "idx_scan": 0,
         "idx_tup_read": 0,
         "idx_tup_fetch": 0,
         "size_bytes": 1138688,
         "is_valid": true,
-        "is_ready": true
+        "is_ready": true,
+        "dn_oid": 26676
       }
     ]
   },
   "dn_table_stats": {
     "dn0001": [
       {
-        "oid": 25036,
+        "oid": 26619,
+        "schema": "public",
+        "name": "ih_healthy",
         "n_live_tup": 10150,
         "n_dead_tup": 0,
         "n_mod_since_analyze": 0,
-        "last_analyze": "2026-11-25T23:15:00.144566+08:00",
+        "last_analyze": "2026-11-29T00:52:19.42715+08:00",
         "last_autoanalyze": null,
         "reltuples": 10150,
         "relpages": 95,
@@ -1038,14 +1172,17 @@
         "size_bytes": 778240,
         "can_read_stats": true,
         "stats_cols_raw": 3,
-        "stats_cols": 3
+        "stats_cols": 3,
+        "dn_oid": 26623
       },
       {
-        "oid": 25041,
+        "oid": 26624,
+        "schema": "public",
+        "name": "ih_invalid",
         "n_live_tup": 2520,
         "n_dead_tup": 0,
         "n_mod_since_analyze": 0,
-        "last_analyze": "2026-11-25T23:15:00.265264+08:00",
+        "last_analyze": "2026-11-29T00:52:19.552145+08:00",
         "last_autoanalyze": null,
         "reltuples": 2520,
         "relpages": 22,
@@ -1053,14 +1190,17 @@
         "size_bytes": 180224,
         "can_read_stats": true,
         "stats_cols_raw": 3,
-        "stats_cols": 3
+        "stats_cols": 3,
+        "dn_oid": 26628
       },
       {
-        "oid": 25047,
+        "oid": 26630,
+        "schema": "public",
+        "name": "ih_redundant",
         "n_live_tup": 29580,
         "n_dead_tup": 0,
         "n_mod_since_analyze": 0,
-        "last_analyze": "2026-11-25T23:15:00.756017+08:00",
+        "last_analyze": "2026-11-29T00:52:20.048352+08:00",
         "last_autoanalyze": null,
         "reltuples": 29580,
         "relpages": 305,
@@ -1068,14 +1208,17 @@
         "size_bytes": 2498560,
         "can_read_stats": true,
         "stats_cols_raw": 5,
-        "stats_cols": 5
+        "stats_cols": 5,
+        "dn_oid": 26634
       },
       {
-        "oid": 25060,
+        "oid": 26643,
+        "schema": "public",
+        "name": "ih_many",
         "n_live_tup": 2561,
         "n_dead_tup": 0,
         "n_mod_since_analyze": 0,
-        "last_analyze": "2026-11-25T23:15:01.074466+08:00",
+        "last_analyze": "2026-11-29T00:52:20.350535+08:00",
         "last_autoanalyze": null,
         "reltuples": 2561,
         "relpages": 30,
@@ -1083,10 +1226,13 @@
         "size_bytes": 245760,
         "can_read_stats": true,
         "stats_cols_raw": 8,
-        "stats_cols": 8
+        "stats_cols": 8,
+        "dn_oid": 26647
       },
       {
-        "oid": 25072,
+        "oid": 26655,
+        "schema": "public",
+        "name": "ih_nostats",
         "n_live_tup": 99914,
         "n_dead_tup": 0,
         "n_mod_since_analyze": 99914,
@@ -1098,14 +1244,17 @@
         "size_bytes": 6881280,
         "can_read_stats": true,
         "stats_cols_raw": 0,
-        "stats_cols": 0
+        "stats_cols": 0,
+        "dn_oid": 26659
       },
       {
-        "oid": 25077,
+        "oid": 26660,
+        "schema": "public",
+        "name": "ih_truncated",
         "n_live_tup": 49979,
         "n_dead_tup": 0,
         "n_mod_since_analyze": 49979,
-        "last_analyze": "2026-11-25T23:15:02.006928+08:00",
+        "last_analyze": "2026-11-29T00:52:21.293743+08:00",
         "last_autoanalyze": null,
         "reltuples": -1,
         "relpages": 0,
@@ -1113,14 +1262,17 @@
         "size_bytes": 3440640,
         "can_read_stats": true,
         "stats_cols_raw": 2,
-        "stats_cols": 2
+        "stats_cols": 2,
+        "dn_oid": 26664
       },
       {
-        "oid": 25086,
+        "oid": 26669,
+        "schema": "public",
+        "name": "ih_stale",
         "n_live_tup": 25007,
         "n_dead_tup": 12485,
         "n_mod_since_analyze": 12485,
-        "last_analyze": "2026-11-25T23:15:02.661151+08:00",
+        "last_analyze": "2026-11-29T00:52:21.94047+08:00",
         "last_autoanalyze": null,
         "reltuples": 25007,
         "relpages": 211,
@@ -1128,16 +1280,19 @@
         "size_bytes": 2588672,
         "can_read_stats": true,
         "stats_cols_raw": 2,
-        "stats_cols": 2
+        "stats_cols": 2,
+        "dn_oid": 26673
       }
     ],
     "dn0002": [
       {
-        "oid": 25036,
+        "oid": 26619,
+        "schema": "public",
+        "name": "ih_healthy",
         "n_live_tup": 9850,
         "n_dead_tup": 0,
         "n_mod_since_analyze": 0,
-        "last_analyze": "2026-11-25T23:15:00.143279+08:00",
+        "last_analyze": "2026-11-29T00:52:19.426743+08:00",
         "last_autoanalyze": null,
         "reltuples": 9850,
         "relpages": 93,
@@ -1145,14 +1300,17 @@
         "size_bytes": 761856,
         "can_read_stats": true,
         "stats_cols_raw": 3,
-        "stats_cols": 3
+        "stats_cols": 3,
+        "dn_oid": 26623
       },
       {
-        "oid": 25041,
+        "oid": 26624,
+        "schema": "public",
+        "name": "ih_invalid",
         "n_live_tup": 3480,
         "n_dead_tup": 0,
         "n_mod_since_analyze": 0,
-        "last_analyze": "2026-11-25T23:15:00.266066+08:00",
+        "last_analyze": "2026-11-29T00:52:19.552967+08:00",
         "last_autoanalyze": null,
         "reltuples": 3480,
         "relpages": 30,
@@ -1160,14 +1318,17 @@
         "size_bytes": 245760,
         "can_read_stats": true,
         "stats_cols_raw": 3,
-        "stats_cols": 3
+        "stats_cols": 3,
+        "dn_oid": 26628
       },
       {
-        "oid": 25047,
+        "oid": 26630,
+        "schema": "public",
+        "name": "ih_redundant",
         "n_live_tup": 30420,
         "n_dead_tup": 0,
         "n_mod_since_analyze": 0,
-        "last_analyze": "2026-11-25T23:15:00.756917+08:00",
+        "last_analyze": "2026-11-29T00:52:20.04976+08:00",
         "last_autoanalyze": null,
         "reltuples": 30420,
         "relpages": 314,
@@ -1175,14 +1336,17 @@
         "size_bytes": 2572288,
         "can_read_stats": true,
         "stats_cols_raw": 5,
-        "stats_cols": 5
+        "stats_cols": 5,
+        "dn_oid": 26634
       },
       {
-        "oid": 25060,
+        "oid": 26643,
+        "schema": "public",
+        "name": "ih_many",
         "n_live_tup": 2439,
         "n_dead_tup": 0,
         "n_mod_since_analyze": 0,
-        "last_analyze": "2026-11-25T23:15:01.074278+08:00",
+        "last_analyze": "2026-11-29T00:52:20.35035+08:00",
         "last_autoanalyze": null,
         "reltuples": 2439,
         "relpages": 28,
@@ -1190,10 +1354,13 @@
         "size_bytes": 229376,
         "can_read_stats": true,
         "stats_cols_raw": 8,
-        "stats_cols": 8
+        "stats_cols": 8,
+        "dn_oid": 26647
       },
       {
-        "oid": 25072,
+        "oid": 26655,
+        "schema": "public",
+        "name": "ih_nostats",
         "n_live_tup": 100086,
         "n_dead_tup": 0,
         "n_mod_since_analyze": 100086,
@@ -1205,14 +1372,17 @@
         "size_bytes": 6897664,
         "can_read_stats": true,
         "stats_cols_raw": 0,
-        "stats_cols": 0
+        "stats_cols": 0,
+        "dn_oid": 26659
       },
       {
-        "oid": 25077,
+        "oid": 26660,
+        "schema": "public",
+        "name": "ih_truncated",
         "n_live_tup": 50021,
         "n_dead_tup": 0,
         "n_mod_since_analyze": 50021,
-        "last_analyze": "2026-11-25T23:15:02.009024+08:00",
+        "last_analyze": "2026-11-29T00:52:21.293875+08:00",
         "last_autoanalyze": null,
         "reltuples": -1,
         "relpages": 0,
@@ -1220,14 +1390,17 @@
         "size_bytes": 3448832,
         "can_read_stats": true,
         "stats_cols_raw": 2,
-        "stats_cols": 2
+        "stats_cols": 2,
+        "dn_oid": 26664
       },
       {
-        "oid": 25086,
+        "oid": 26669,
+        "schema": "public",
+        "name": "ih_stale",
         "n_live_tup": 24993,
         "n_dead_tup": 12515,
         "n_mod_since_analyze": 12515,
-        "last_analyze": "2026-11-25T23:15:02.661071+08:00",
+        "last_analyze": "2026-11-29T00:52:21.940625+08:00",
         "last_autoanalyze": null,
         "reltuples": 24993,
         "relpages": 211,
@@ -1235,21 +1408,22 @@
         "size_bytes": 2588672,
         "can_read_stats": true,
         "stats_cols_raw": 2,
-        "stats_cols": 2
+        "stats_cols": 2,
+        "dn_oid": 26673
       }
     ]
   },
   "dn_info": {
     "dn0001": {
       "started_at": "2026-11-25T21:41:01.792386+08:00",
-      "stats_reset": "2026-11-25T23:15:00.03554+08:00",
-      "now": "2026-11-25T23:15:06.065646+08:00",
+      "stats_reset": "2026-11-29T00:52:19.313322+08:00",
+      "now": "2026-11-29T00:52:25.389582+08:00",
       "autovacuum": "on"
     },
     "dn0002": {
       "started_at": "2026-11-25T21:41:01.93881+08:00",
-      "stats_reset": "2026-11-25T23:15:00.035619+08:00",
-      "now": "2026-11-25T23:15:06.308246+08:00",
+      "stats_reset": "2026-11-29T00:52:19.312969+08:00",
+      "now": "2026-11-29T00:52:25.64187+08:00",
       "autovacuum": "on"
     }
   },

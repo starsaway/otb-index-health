@@ -1,7 +1,7 @@
 {
   "tool": "otb-index-health",
   "version": "0.1.0",
-  "generated_at": "2026-11-25T23:15:06+08:00",
+  "generated_at": "2026-11-29T00:52:25+08:00",
   "status": "critical",
   "summary": {
     "critical": 3,
@@ -111,7 +111,7 @@
           "dn0001": {
             "n_live_tup": 49979,
             "n_mod_since_analyze": 49979,
-            "last_analyze": "2026-11-25T23:15:02.006928+08:00",
+            "last_analyze": "2026-11-29T00:52:21.293743+08:00",
             "last_autoanalyze": null,
             "reltuples": -1,
             "relpages": 0,
@@ -121,7 +121,7 @@
           "dn0002": {
             "n_live_tup": 50021,
             "n_mod_since_analyze": 50021,
-            "last_analyze": "2026-11-25T23:15:02.009024+08:00",
+            "last_analyze": "2026-11-29T00:52:21.293875+08:00",
             "last_autoanalyze": null,
             "reltuples": -1,
             "relpages": 0,
@@ -216,7 +216,7 @@
           "dn0001": {
             "n_live_tup": 25007,
             "n_mod_since_analyze": 12485,
-            "last_analyze": "2026-11-25T23:15:02.661151+08:00",
+            "last_analyze": "2026-11-29T00:52:21.94047+08:00",
             "last_autoanalyze": null,
             "reltuples": 25007,
             "relpages": 211,
@@ -226,7 +226,7 @@
           "dn0002": {
             "n_live_tup": 24993,
             "n_mod_since_analyze": 12515,
-            "last_analyze": "2026-11-25T23:15:02.661071+08:00",
+            "last_analyze": "2026-11-29T00:52:21.940625+08:00",
             "last_autoanalyze": null,
             "reltuples": 24993,
             "relpages": 211,
@@ -519,17 +519,17 @@
       "evidence": {
         "table": "public.ih_truncated",
         "idx_scan_total": 0,
-        "size_bytes": 3063808,
+        "size_bytes": 3039232,
         "per_dn": {
           "dn0001": {
             "idx_scan": 0,
-            "size_bytes": 1548288,
+            "size_bytes": 1540096,
             "is_valid": true,
             "is_ready": true
           },
           "dn0002": {
             "idx_scan": 0,
-            "size_bytes": 1515520,
+            "size_bytes": 1499136,
             "is_valid": true,
             "is_ready": true
           }
