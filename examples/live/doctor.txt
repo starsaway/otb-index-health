@@ -1,0 +1,5 @@
+[OK] cn: PostgreSQL 10.0 @ OpenTenBase_v5.0 (commit: ac54d240f) 2025-11-05 11:57:13 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 4.8.5 20150623 (Red Hat 4.8.5-39), 64-bit
+[OK] superuser: is_superuser=True（direct 模式不要求超级用户）
+[OK] dn:dn0001: 可达；autovacuum=on 统计开始于 2026-11-25T23:15:00.03554+08:00
+[OK] dn:dn0002: 可达；autovacuum=on 统计开始于 2026-11-25T23:15:00.035619+08:00
+[OK] stats_window: 0.0 小时

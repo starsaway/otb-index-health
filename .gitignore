@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.venv/
+# 真实集群测试会重新生成这些文件；提交前确认已脱敏
+examples/live/fixture.log

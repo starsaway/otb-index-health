@@ -1,0 +1,47 @@
+$ # 演示 5：对课程4/课程5作业所用的 postgres 库体检（真实作业数据，只读）
+$ # 先模拟一点业务流量：5 条典型查询（都会命中索引）
+$ psql -c "select count(*) from orders where buyer_id = 123;"
+$ psql -c "select count(*) from orders where buyer_id = 456 and create_time > '2026-09-15';"
+$ psql -c "select count(*) from orders where seller_id = 300;"
+$ psql -c "select count(*) from orders where upper(remark) = 'VIP_1003';"
+$ psql -c "select * from order_item where tel = 13911046246;"
+
+$ # Agent 最容易犯的错：在 CN 上查 pg_stat_user_indexes
+      indexrelname       | idx_scan 
+-------------------------+----------
+ idx_orders_buyer_ctime  |        0
+ idx_orders_remark_c     |        0
+ idx_orders_seller       |        0
+ idx_orders_upper_remark |        0
+ orders_pkey             |        0
+(5 rows)
+
+$ python3 scripts/otb_index_health.py index-usage --table public.orders --format text
+otb-index-health 0.1.0  2026-11-25T23:06:55+08:00
+数据库 postgres  采集方式 direct  DN dn0001, dn0002
+
+table                        index                               scan      size  per_dn
+public.orders                idx_orders_buyer_ctime                 2    6.1 MB  dn0001=0 dn0002=2
+public.orders                idx_orders_seller                      2    5.0 MB  dn0001=1 dn0002=1
+public.orders                idx_orders_upper_remark                2    5.2 MB  dn0001=1 dn0002=1
+public.orders                idx_orders_remark_c                    0    5.2 MB  dn0001=0 dn0002=0
+public.orders                orders_pkey                            0    8.1 MB  dn0001=0 dn0002=0
+
+$ python3 scripts/otb_index_health.py check --format text
+otb-index-health 0.1.0  2026-11-25T23:06:56+08:00
+数据库 postgres  采集方式 direct  DN dn0001, dn0002
+统计窗口 1.42 小时  表 17  索引 18
+结论 HEALTHY  critical=0 warning=0 info=2
+
+[INFO] unused-index  public.idx_orders_remark_c
+  所有 DN 上 idx_scan 均为 0（5.2 MB）；统计窗口只有 1.42 小时，低于 24.0 小时，结论仅供参考
+  建议：覆盖完整业务周期（含月结、报表）后再确认，删除前保留建索引语句以便回滚
+    DROP INDEX CONCURRENTLY IF EXISTS "public"."idx_orders_remark_c";
+    -- 回滚：CREATE INDEX CONCURRENTLY idx_orders_remark_c ON public.orders USING btree (remark COLLATE "C") WITH (checksum='on');
+
+[INFO] unused-index  public.idx_t_stat_status
+  所有 DN 上 idx_scan 均为 0（4.3 MB）；统计窗口只有 1.42 小时，低于 24.0 小时，结论仅供参考
+  建议：覆盖完整业务周期（含月结、报表）后再确认，删除前保留建索引语句以便回滚
+    DROP INDEX CONCURRENTLY IF EXISTS "public"."idx_t_stat_status";
+    -- 回滚：CREATE INDEX CONCURRENTLY idx_t_stat_status ON public.t_stat USING btree (status) WITH (checksum='on');
+exit=0

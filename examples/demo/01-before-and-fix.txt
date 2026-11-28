@@ -1,0 +1,40 @@
+$ # 演示 1：问题发现的影响——统计信息缺失/过期时优化器的估算
+$ psql -c "explain select * from ih_nostats where status = '1'"
+                              QUERY PLAN                              
+----------------------------------------------------------------------
+ Remote Fast Query Execution
+   Node/s: dn0001, dn0002
+   ->  Seq Scan on ih_nostats  (cost=0.00..2089.50 rows=500 width=16)
+         Filter: (status = '1'::bpchar)
+(4 rows)
+
+$ psql -c "select count(*) from ih_nostats where status = '1'"
+ count  
+--------
+ 100000
+(1 row)
+
+$ psql -c "explain select * from ih_truncated where status = '0'"
+                                QUERY PLAN                                
+--------------------------------------------------------------------------
+ Remote Fast Query Execution
+   Node/s: dn0001, dn0002
+   ->  Seq Scan on ih_truncated  (cost=0.00..1107.75 rows=27500 width=10)
+         Filter: (status = '0'::bpchar)
+(4 rows)
+
+$ psql -c "select count(*) from ih_truncated where status = '0'"
+ count 
+-------
+  1000
+(1 row)
+
+
+$ # 演示 2：把 check 给出的 suggested_sql 交给人工执行（只在演示库 otb_ih_demo 上）
+ANALYZE "public"."ih_nostats";
+ANALYZE "public"."ih_stale";
+ANALYZE "public"."ih_truncated";
+DROP INDEX CONCURRENTLY IF EXISTS "public"."ih_invalid_k_v_uk";
+DROP INDEX CONCURRENTLY IF EXISTS "public"."ih_redundant_buyer";
+DROP INDEX CONCURRENTLY IF EXISTS "public"."ih_redundant_seller_b";
+$ psql -q -f fix.sql      # 人工确认后执行；-q 下成功无输出

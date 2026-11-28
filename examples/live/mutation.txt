@@ -1,0 +1,10 @@
+被发现  前缀判断忽略排序规则  failures=1
+被发现  唯一索引作为前缀也判冗余  failures=1
+被发现  忽略部分索引谓词差异  failures=1
+被发现  主键/约束索引可被报未使用  failures=1
+被发现  只看 CN 上的 indisvalid  errors=1
+被发现  去掉只读事务  failures=1
+被发现  不识别计数器重复累加  failures=1
+被发现  DN 采集失败时不降级  failures=1
+
+8/8 个突变被单元测试发现

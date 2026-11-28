@@ -1,0 +1,81 @@
+otb-index-health 0.1.0  2026-11-25T23:15:07+08:00
+数据库 otb_ih_demo  采集方式 direct  DN dn0001, dn0002
+统计窗口 0.0 小时  表 7  索引 22
+结论 CRITICAL  critical=3 warning=5 info=6
+
+[CRITICAL] invalid-index  public.ih_invalid_k_v_uk
+  INVALID 索引：查询不能使用，但仍可能在写入时被维护；通常是 CREATE INDEX CONCURRENTLY 失败的残留
+  建议：确认失败原因（如唯一键存在重复值）后删除，需要时再用 CONCURRENTLY 重建
+    DROP INDEX CONCURRENTLY IF EXISTS "public"."ih_invalid_k_v_uk";
+    -- 修正数据后按需重建：CREATE UNIQUE INDEX CONCURRENTLY ih_invalid_k_v_uk ON public.ih_invalid USING btree (k, v) WITH (checksum='on');
+
+[CRITICAL] missing-stats  public.ih_nostats
+  约 200000 行数据，但 DN dn0001, dn0002 上没有任何列统计信息（从未 ANALYZE），优化器只能用默认选择率估算
+  建议：立即 ANALYZE；大批量导入后应把 ANALYZE 作为导入流程的最后一步
+    ANALYZE "public"."ih_nostats";
+
+[CRITICAL] stale-stats  public.ih_truncated
+  DN dn0001, dn0002 上 reltuples = -1 但已有数据页（典型场景：TRUNCATE 后重新装数未 ANALYZE），旧的列统计信息仍在被使用
+  建议：立即 ANALYZE
+    ANALYZE "public"."ih_truncated";
+
+[WARNING] redundant-index  public.ih_redundant_buyer
+  与 ih_redundant_pkey 冗余：前者的键列是后者的最左前缀，后者可以覆盖前者的查询
+  建议：删除冗余索引以减少写入放大；若冗余索引支撑约束，先改约束再删
+    DROP INDEX CONCURRENTLY IF EXISTS "public"."ih_redundant_buyer";
+    -- 回滚：CREATE INDEX CONCURRENTLY ih_redundant_buyer ON public.ih_redundant USING btree (buyer_id) WITH (checksum='on');
+
+[WARNING] redundant-index  public.ih_redundant_seller_b
+  与 ih_redundant_seller_a 冗余：两个索引的键列、操作符类、排序规则完全相同
+  建议：删除冗余索引以减少写入放大；若冗余索引支撑约束，先改约束再删
+    DROP INDEX CONCURRENTLY IF EXISTS "public"."ih_redundant_seller_b";
+    -- 回滚：CREATE INDEX CONCURRENTLY ih_redundant_seller_b ON public.ih_redundant USING btree (seller_id, ctime) WITH (checksum='on');
+
+[WARNING] stale-stats  public.ih_stale
+  上次 ANALYZE 后修改了 25000 行，占存活行的 50%（阈值 20%）
+  建议：执行 ANALYZE；若频繁出现，调低该表的 autovacuum_analyze_scale_factor
+    ANALYZE "public"."ih_stale";
+
+[WARNING] too-many-indexes  public.ih_many
+  单表 8 个索引，超过建议上限 6；每次写入要维护全部索引
+  建议：结合 unused-index / redundant-index 的结果优先删除未使用和冗余的索引
+
+[WARNING] too-many-indexes  public.ih_redundant
+  单表 7 个索引，超过建议上限 6；每次写入要维护全部索引
+  建议：结合 unused-index / redundant-index 的结果优先删除未使用和冗余的索引
+
+[INFO] unused-index  public.ih_redundant_buyer
+  所有 DN 上 idx_scan 均为 0（1.3 MB）；统计窗口只有 0.0 小时，低于 24.0 小时，结论仅供参考
+  建议：覆盖完整业务周期（含月结、报表）后再确认，删除前保留建索引语句以便回滚
+    DROP INDEX CONCURRENTLY IF EXISTS "public"."ih_redundant_buyer";
+    -- 回滚：CREATE INDEX CONCURRENTLY ih_redundant_buyer ON public.ih_redundant USING btree (buyer_id) WITH (checksum='on');
+
+[INFO] unused-index  public.ih_redundant_remark
+  所有 DN 上 idx_scan 均为 0（1.3 MB）；统计窗口只有 0.0 小时，低于 24.0 小时，结论仅供参考
+  建议：覆盖完整业务周期（含月结、报表）后再确认，删除前保留建索引语句以便回滚
+    DROP INDEX CONCURRENTLY IF EXISTS "public"."ih_redundant_remark";
+    -- 回滚：CREATE INDEX CONCURRENTLY ih_redundant_remark ON public.ih_redundant USING btree (remark) WITH (checksum='on');
+
+[INFO] unused-index  public.ih_redundant_remark_c
+  所有 DN 上 idx_scan 均为 0（1.3 MB）；统计窗口只有 0.0 小时，低于 24.0 小时，结论仅供参考
+  建议：覆盖完整业务周期（含月结、报表）后再确认，删除前保留建索引语句以便回滚
+    DROP INDEX CONCURRENTLY IF EXISTS "public"."ih_redundant_remark_c";
+    -- 回滚：CREATE INDEX CONCURRENTLY ih_redundant_remark_c ON public.ih_redundant USING btree (remark COLLATE "C") WITH (checksum='on');
+
+[INFO] unused-index  public.ih_redundant_seller_a
+  所有 DN 上 idx_scan 均为 0（1.8 MB）；统计窗口只有 0.0 小时，低于 24.0 小时，结论仅供参考
+  建议：覆盖完整业务周期（含月结、报表）后再确认，删除前保留建索引语句以便回滚
+    DROP INDEX CONCURRENTLY IF EXISTS "public"."ih_redundant_seller_a";
+    -- 回滚：CREATE INDEX CONCURRENTLY ih_redundant_seller_a ON public.ih_redundant USING btree (seller_id, ctime) WITH (checksum='on');
+
+[INFO] unused-index  public.ih_redundant_seller_b
+  所有 DN 上 idx_scan 均为 0（1.8 MB）；统计窗口只有 0.0 小时，低于 24.0 小时，结论仅供参考
+  建议：覆盖完整业务周期（含月结、报表）后再确认，删除前保留建索引语句以便回滚
+    DROP INDEX CONCURRENTLY IF EXISTS "public"."ih_redundant_seller_b";
+    -- 回滚：CREATE INDEX CONCURRENTLY ih_redundant_seller_b ON public.ih_redundant USING btree (seller_id, ctime) WITH (checksum='on');
+
+[INFO] unused-index  public.ih_truncated_status
+  所有 DN 上 idx_scan 均为 0（2.9 MB）；统计窗口只有 0.0 小时，低于 24.0 小时，结论仅供参考
+  建议：覆盖完整业务周期（含月结、报表）后再确认，删除前保留建索引语句以便回滚
+    DROP INDEX CONCURRENTLY IF EXISTS "public"."ih_truncated_status";
+    -- 回滚：CREATE INDEX CONCURRENTLY ih_truncated_status ON public.ih_truncated USING btree (status) WITH (checksum='on');

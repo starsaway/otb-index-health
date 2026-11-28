@@ -1,0 +1,7 @@
+PASS  examples/live/check-direct.json  mode=direct  status=critical  summary={'critical': 3, 'warning': 5, 'info': 6}
+PASS  examples/live/check-execute-direct.json  mode=execute-direct  status=critical  summary={'critical': 3, 'warning': 5, 'info': 6}
+PASS  examples/live/check-replay.json  mode=direct  status=critical  summary={'critical': 3, 'warning': 5, 'info': 6}
+PASS  direct / execute-direct / 离线回放三份报告的发现集合一致
+PASS  退出码 [0, 2, 2, 0, 2]（预期 [0, 2, 2, 0, 2]）
+
+结果：全部通过
